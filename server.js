@@ -15,7 +15,7 @@ app.use(express.json())
 
 //-------------------------------health check api
 app.get("/", (req,res) => {
-    return res.status(200).send("Health check passed: server is is is active!")   // send res to api
+    return res.status(200).send("Health check passed: server is active!")   // send res to api
 })
 
 //----------------------------------routes
