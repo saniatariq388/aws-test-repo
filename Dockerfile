@@ -10,8 +10,8 @@ RUN apk --no-cache add curl
 # copy all packages
 COPY package*.json ./
 
-# install npm
-RUN npm install
+# install npm only production dependencies
+RUN npm install --production
 
 # copy code
 COPY . .
@@ -23,10 +23,10 @@ ENV PORT=3000
 EXPOSE 3000
 
 # health check curl command
-HEALTHCHECK --interval=10s --timeout=3s \ 
+HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 \ 
   CMD curl -f http://localhost:3000/ || exit 1
 
 # run the program
-CMD ["node", "index.js"]
+CMD ["node", "server.js"]
 
 
